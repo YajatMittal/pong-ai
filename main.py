@@ -15,14 +15,17 @@ class Paddle:
         self.x = x
         self.y = y
         self.color = WHITE
-        self.width = 20
+        self.width = 19
         self.height = 100
+        self.speed = 5
 
     def move_up(self):
-        pass
+        if (self.y - self.speed) >= SCREEN_BORDER:
+            self.y -= self.speed
 
     def move_down(self):
-        pass
+        if (self.y + self.speed) <= (600 - SCREEN_BORDER - self.height):
+            self.y += self.speed
 
     def draw(self, screen):
         rect = (self.x, self.y, self.width, self.height)
@@ -41,7 +44,7 @@ def draw_dotted_line(screen):
     y = SCREEN_BORDER
 
     for i in range(15):
-        pygame.draw.line(screen, WHITE, (400, y), (400, y + dash_height), 10)
+        pygame.draw.line(screen, WHITE, (400, y), (400, y + dash_height), 9)
         y += dash_height + gap
 
 # Initialize Pygame
@@ -52,8 +55,8 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Pong AI")
 
 # Initialize objects
-left_paddle = Paddle(20, 250)
-right_paddle = Paddle(760, 250)
+left_paddle = Paddle(25, 250)
+right_paddle = Paddle(755, 250)
 
 # Game loop
 running = True
@@ -67,7 +70,19 @@ while running:
             running = False
 
     # Game Logic
-    
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_w]:
+        left_paddle.move_up()
+
+    if keys[pygame.K_s]:
+        left_paddle.move_down()
+
+    if keys[pygame.K_UP]:
+        right_paddle.move_up()
+
+    if keys[pygame.K_DOWN]:
+        right_paddle.move_down()
 
     # Draw everything
     screen.fill((0, 0, 0))
