@@ -32,7 +32,25 @@ class Paddle:
         pygame.draw.rect(screen, self.color, rect)
 
 class Ball:
-    pass
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y 
+        self.width = 13
+        self.height = 13
+        self.color = WHITE
+
+    def move(self):
+        pass
+
+    def draw(self, screen):
+        rect = (self.x, self.y, self.width, self.height)
+        pygame.draw.rect(screen, self.color, rect)
+
+    def reset(self):
+        self.x = 394
+        self.y = 294
+      
+
 
 class Game:
     pass
@@ -57,6 +75,7 @@ pygame.display.set_caption("Pong AI")
 # Initialize objects
 left_paddle = Paddle(25, 250)
 right_paddle = Paddle(755, 250)
+ball = Ball(394, 294)
 
 # Game loop
 running = True
@@ -92,6 +111,7 @@ while running:
 
     left_paddle.draw(screen)
     right_paddle.draw(screen)
+    ball.draw(screen)
 
     pygame.display.flip()
 
