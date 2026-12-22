@@ -24,7 +24,7 @@ class Paddle:
             self.y -= self.speed
 
     def move_down(self):
-        if (self.y + self.speed) <= (600 - SCREEN_BORDER - self.height):
+        if (self.y + self.speed) <= (HEIGHT - SCREEN_BORDER - self.height):
             self.y += self.speed
 
     def draw(self, screen):
@@ -37,11 +37,21 @@ class Ball:
         self.y = y 
         self.width = 13
         self.height = 13
+        self.speed_x = 5
+        self.speed_y = 5
         self.color = WHITE
 
     def move(self):
-        pass
+        self.x += self.speed_x
+        self.y += self.speed_y
 
+        if self.x <= SCREEN_BORDER or self.x >= (WIDTH - SCREEN_BORDER - self.width):
+            self.speed_x = -self.speed_x
+
+        if self.y <= SCREEN_BORDER or self.y >= (HEIGHT - SCREEN_BORDER - self.height):
+                    self.speed_y = -self.speed_y
+
+              
     def draw(self, screen):
         rect = (self.x, self.y, self.width, self.height)
         pygame.draw.rect(screen, self.color, rect)
@@ -89,6 +99,8 @@ while running:
             running = False
 
     # Game Logic
+    ball.move()
+
     keys = pygame.key.get_pressed()
 
     if keys[pygame.K_w]:
